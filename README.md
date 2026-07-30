@@ -1,11 +1,8 @@
 # PowerShell Toolkit
 
-A growing collection of PowerShell scripts for homelab and Windows systems
-administration — environment bootstrapping, ConfigMgr client management, and
-other admin tooling, organized by purpose rather than dumped in one file.
-
-Originally a single PowerShell profile script (`psprofile`); renamed and
-restructured as the collection grew beyond just a profile.
+A collection of PowerShell scripts for homelab and Windows systems
+administration including dev environment bootstrapping, ConfigMgr client
+management, and other admin tooling, organized by purpose.
 
 ## Contents
 
