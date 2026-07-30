@@ -1,86 +1,79 @@
-# PowerShell Profiles
+﻿# PowerShell Toolkit
 
-A collection of customized PowerShell profiles designed to streamline systems administration tasks by providing commonly used functions and tools automatically loaded at startup.
+A growing collection of PowerShell scripts for homelab and Windows systems
+administration â€” environment bootstrapping, ConfigMgr client management, and
+other admin tooling, organized by purpose rather than dumped in one file.
 
-## Overview
+Originally a single PowerShell profile script (`psprofile`); renamed and
+restructured as the collection grew beyond just a profile.
 
-This repository contains PowerShell profiles that transform frequently used scripts into functions that are automatically available whenever you launch PowerShell. Instead of manually loading scripts or remembering complex commands, you can simply call these functions as needed.
+## Contents
 
-## Installation
+| Script | Path | Purpose |
+|---|---|---|
+| `profile.ps1` | [`environment-setup/`](environment-setup/) | Bootstraps a DevOps workstation: verifies Git/VS Code/Ruby, configures Git identity, clones working repos, prints Git/SSH cheat sheets. |
+| `Install-SCCMClient.ps1` | [`configmgr/`](configmgr/) | Installs the ConfigMgr/MECM client against an AD-discovered site and Management Point â€” no hardcoded site/server, works against any site published to AD. |
 
-### Profile Locations
+(New scripts land in their own subfolder with a short purpose line added
+here â€” see **Adding a script** below.)
 
-PowerShell profiles must be placed in specific locations depending on your PowerShell version and host application. Use `$profile | select *` to view the available profile paths on your system.
+## Repository layout
 
-#### PowerShell 5.1
-- **AllUsersAllHosts**: `C:\Windows\System32\WindowsPowerShell\v1.0\profile.ps1`
-- **AllUsersCurrentHost**: `C:\Windows\System32\WindowsPowerShell\v1.0\Microsoft.PowerShell_profile.ps1`
-- **CurrentUserAllHosts**: `C:\Users\<username>\Documents\WindowsPowerShell\profile.ps1`
-- **CurrentUserCurrentHost**: `C:\Users\<username>\Documents\WindowsPowerShell\Microsoft.PowerShell_profile.ps1`
+```
+powershell-toolkit/
+â”œâ”€â”€ README.md
+â”œâ”€â”€ environment-setup/
+â”‚   â””â”€â”€ profile.ps1
+â”œâ”€â”€ configmgr/
+â”‚   â””â”€â”€ Install-SCCMClient.ps1
+â””â”€â”€ LICENSE
+```
 
-#### PowerShell ISE
-- **AllUsersAllHosts**: `C:\Windows\System32\WindowsPowerShell\v1.0\profile.ps1`
-- **AllUsersCurrentHost**: `C:\Windows\System32\WindowsPowerShell\v1.0\Microsoft.PowerShellISE_profile.ps1`
-- **CurrentUserAllHosts**: `C:\Users\<username>\Documents\WindowsPowerShell\profile.ps1`
-- **CurrentUserCurrentHost**: `C:\Users\<username>\Documents\WindowsPowerShell\Microsoft.PowerShellISE_profile.ps1`
+Each subfolder is a category, not a per-script dumping ground â€” as the
+toolkit grows, related scripts (e.g. more ConfigMgr tooling, or a future
+Active Directory folder) join the existing category folder rather than each
+getting a new top-level directory.
 
-#### PowerShell 7
-- **AllUsersAllHosts**: `C:\Program Files\PowerShell\7\profile.ps1`
-- **AllUsersCurrentHost**: `C:\Program Files\PowerShell\7\Microsoft.PowerShell_profile.ps1`
-- **CurrentUserAllHosts**: `C:\Users\<username>\Documents\PowerShell\profile.ps1`
-- **CurrentUserCurrentHost**: `C:\Users\<username>\Documents\PowerShell\Microsoft.PowerShell_profile.ps1`
+## Getting started
 
-#### Visual Studio Code
-- **AllUsersAllHosts**: `C:\Program Files\PowerShell\7\profile.ps1`
-- **AllUsersCurrentHost**: `C:\Program Files\PowerShell\7\Microsoft.VSCode_profile.ps1`
-- **CurrentUserAllHosts**: `C:\Users\<username>\Documents\PowerShell\profile.ps1`
-- **CurrentUserCurrentHost**: `C:\Users\<username>\Documents\PowerShell\Microsoft.VSCode_profile.ps1`
+```powershell
+git clone https://github.com/uzrg/powershell-toolkit.git
+```
 
-## Configuration
+Each script is self-contained and documented with standard PowerShell
+comment-based help (`Get-Help .\configmgr\Install-SCCMClient.ps1 -Full`).
+Read the script's own `.SYNOPSIS`/`.DESCRIPTION`/`.NOTES` block before running
+it against anything.
 
-### Environment Customization
+### Using `profile.ps1` as an actual PowerShell profile
 
-These profiles are currently configured for a homelab environment using domain naming conventions:
-- `myhomelab.hv.lab` for Hyper-V based environments
-- `myhomelab.vm.lab` for VMware based environments
+If you want its checks/setup to run automatically every time you open a
+console, copy it to your `CurrentUserAllHosts` profile path (see
+`$PROFILE | Select-Object *` for the exact path on your system) rather than
+running it manually.
 
-To adapt them for your environment:
+## Conventions
 
-1. Search for all instances of `myhomelab.hv.lab` and `myhomelab.vm.lab` in the profile files
-2. Replace with your domain name or environment-specific values
-3. Review and adjust any other environment-specific settings as needed
+- Every script carries `.SYNOPSIS` / `.DESCRIPTION` / `.NOTES` comment-based
+  help â€” no separate per-script docs.
+- Comments explain *why*, not *when* â€” version history and change dates live
+  in git log/commit messages, not inline in the script.
+- No environment-specific values hardcoded where AD (or another discoverable
+  source) can supply them â€” see `Install-SCCMClient.ps1`'s AD-based site/MP
+  discovery for the pattern to follow.
+- Placeholder values you must customize for your own environment (domain
+  names, usernames, repo URLs) are called out explicitly at the top of the
+  relevant script or section, not buried mid-file.
 
-### User-Specific Settings
+## Adding a script
 
-⚠️ **Important**: Before using these profiles, you must customize the following placeholders:
-
-- **Email addresses**: Replace `user@example.com` with your actual email address
-- **Usernames**: Replace `uzrg` with your actual username or identifier
-- **Repository URLs**: Update any hardcoded repository URLs to match your repositories
-
-These placeholders are used throughout the profiles for Git configuration, SSH setup, and other user-specific operations.
-
-### Getting Started
-
-1. Clone this repository
-2. Choose the appropriate profile file for your PowerShell version and use case
-3. **Customize user-specific settings** (emails, usernames, repository URLs)
-4. Customize domain and environment-specific settings
-5. Copy the profile to the correct location (create directories if they don't exist)
-6. Restart PowerShell to load the new profile
-
-## Contributing
-
-Contributions are welcome! Please feel free to:
-- Submit improvements and enhancements
-- Report issues or bugs
-- Suggest new features or functions
-- Share your own useful administration functions
+1. Put it in an existing category folder, or create a new one if it doesn't
+   fit any current category.
+2. Add a row to the **Contents** table above.
+3. Follow the conventions above (comment-based help, no hardcoded
+   environment values, no inline version history).
 
 ## Support
 
-Provided AS IS.
-
----
-
-*These profiles are designed to make PowerShell administration more efficient by providing instant access to commonly used functions and tools.*
+Provided AS IS â€” homelab tooling, not production-hardened. Read a script
+before running it against anything you care about.
