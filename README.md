@@ -1,35 +1,32 @@
-﻿# PowerShell Toolkit
+# PowerShell Toolkit
 
-A growing collection of PowerShell scripts for homelab and Windows systems
-administration â€” environment bootstrapping, ConfigMgr client management, and
-other admin tooling, organized by purpose rather than dumped in one file.
-
-Originally a single PowerShell profile script (`psprofile`); renamed and
-restructured as the collection grew beyond just a profile.
+A collection of PowerShell scripts for homelab and Windows systems
+administration including dev environment bootstrapping, ConfigMgr client
+management, and other admin tooling, organized by purpose.
 
 ## Contents
 
 | Script | Path | Purpose |
 |---|---|---|
 | `profile.ps1` | [`environment-setup/`](environment-setup/) | Bootstraps a DevOps workstation: verifies Git/VS Code/Ruby, configures Git identity, clones working repos, prints Git/SSH cheat sheets. |
-| `Install-SCCMClient.ps1` | [`configmgr/`](configmgr/) | Installs the ConfigMgr/MECM client against an AD-discovered site and Management Point â€” no hardcoded site/server, works against any site published to AD. |
+| `Install-SCCMClient.ps1` | [`configmgr/`](configmgr/) | Installs the ConfigMgr/MECM client against an AD-discovered site and Management Point — no hardcoded site/server, works against any site published to AD. |
 
 (New scripts land in their own subfolder with a short purpose line added
-here â€” see **Adding a script** below.)
+here — see **Adding a script** below.)
 
 ## Repository layout
 
 ```
 powershell-toolkit/
-â”œâ”€â”€ README.md
-â”œâ”€â”€ environment-setup/
-â”‚   â””â”€â”€ profile.ps1
-â”œâ”€â”€ configmgr/
-â”‚   â””â”€â”€ Install-SCCMClient.ps1
-â””â”€â”€ LICENSE
+├── README.md
+├── environment-setup/
+│   └── profile.ps1
+├── configmgr/
+│   └── Install-SCCMClient.ps1
+└── LICENSE
 ```
 
-Each subfolder is a category, not a per-script dumping ground â€” as the
+Each subfolder is a category, not a per-script dumping ground — as the
 toolkit grows, related scripts (e.g. more ConfigMgr tooling, or a future
 Active Directory folder) join the existing category folder rather than each
 getting a new top-level directory.
@@ -55,11 +52,11 @@ running it manually.
 ## Conventions
 
 - Every script carries `.SYNOPSIS` / `.DESCRIPTION` / `.NOTES` comment-based
-  help â€” no separate per-script docs.
-- Comments explain *why*, not *when* â€” version history and change dates live
+  help — no separate per-script docs.
+- Comments explain *why*, not *when* — version history and change dates live
   in git log/commit messages, not inline in the script.
 - No environment-specific values hardcoded where AD (or another discoverable
-  source) can supply them â€” see `Install-SCCMClient.ps1`'s AD-based site/MP
+  source) can supply them — see `Install-SCCMClient.ps1`'s AD-based site/MP
   discovery for the pattern to follow.
 - Placeholder values you must customize for your own environment (domain
   names, usernames, repo URLs) are called out explicitly at the top of the
@@ -75,5 +72,5 @@ running it manually.
 
 ## Support
 
-Provided AS IS â€” homelab tooling, not production-hardened. Read a script
+Provided AS IS — homelab tooling, not production-hardened. Read a script
 before running it against anything you care about.
